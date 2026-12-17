@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas Alice</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    #playButton {
+      width: 140px;
+      height: 140px;
+      border: none;
+      border-radius: 50%;
+      background: #176b3a;
+      color: white;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px #0003;
+      transition: transform 0.2s;
+    }
+
+    #playButton:hover {
+      transform: scale(1.05);
+    }
+
+    #playButton svg {
+      width: 56px;
+      height: 56px;
+      fill: white;
+    }
+
+    #giftLink {
+      margin-top: 35px;
+      padding: 16px 32px;
+      background: #b91c1c;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+      animation: reveal 1s ease;
+    }
+
+    #giftLink:hover {
+      background: #991b1b;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="playButton" aria-label="Play audio">
+    <svg id="playIcon" viewBox="0 0 24 24">
+      <path d="M7 3v18l15-9z"/>
+    </svg>
+
+    <svg id="pauseIcon" viewBox="0 0 24 24" hidden>
+      <path d="M6 4h4v16H6z M14 4h4v16h-4z"/>
+    </svg>
+  </button>
+
+  <audio id="audio" src="christmas.mp3" preload="none"></audio>
+
+  <a id="giftLink"
+     href="https://example.com"
+     target="_blank"
+     rel="noopener noreferrer"
+     hidden>
+    Open Your Gift 🎁
+  </a>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const button = document.getElementById("playButton");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const giftLink = document.getElementById("giftLink");
+
+    let secondsPlayed = 0;
+    let lastTime = 0;
+
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+        } catch (error) {
+          alert("Unable to play audio. Please try again.");
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    function updateButton(playing) {
+      playIcon.hidden = playing;
+      pauseIcon.hidden = !playing;
+      button.setAttribute(
+        "aria-label",
+        playing ? "Pause audio" : "Play audio"
+      );
+    }
+
+    audio.addEventListener("playing", () => {
+      lastTime = audio.currentTime;
+      updateButton(true);
+    });
+
+    audio.addEventListener("pause", () => {
+      updateButton(false);
+    });
+
+    audio.addEventListener("ended", () => {
+      updateButton(false);
+    });
+
+    audio.addEventListener("seeking", () => {
+      lastTime = audio.currentTime;
+    });
+
+    audio.addEventListener("seeked", () => {
+      lastTime = audio.currentTime;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      const currentTime = audio.currentTime;
+      const elapsed = currentTime - lastTime;
+
+      if (!audio.paused && !audio.seeking && elapsed > 0) {
+        secondsPlayed += elapsed;
+      }
+
+      lastTime = currentTime;
+
+      if (secondsPlayed >= 60) {
+        giftLink.hidden = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
