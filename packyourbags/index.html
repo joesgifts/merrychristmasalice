@@ -3,52 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sand in My Boots 2027</title>
+  <title>Pack Your Bags!</title>
+
   <style>
-    * { box-sizing: border-box; }
-    html { background: #24334b; }
+    html {
+      background: #553334;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      background: linear-gradient(180deg, #24334b 0%, #303e55 38%, #614d64 70%, #a66173 100%);
-      background-attachment: fixed;
-      color: #20283f;
+      display: grid;
+      place-items: center;
+      background: #553334 url("../bg1.webp") center / cover no-repeat fixed;
       font-family: Georgia, "Times New Roman", serif;
-      animation: pageFadeIn 5s ease both;
+      text-align: center;
+      color: #fff3df;
+      animation: fadeOut 3s ease 7s forwards;
     }
-    @keyframes pageFadeIn {
+
+    .message {
+      padding: 40px;
+      margin: 20px;
+      background: rgba(61, 30, 37, .86);
+      border: 1px solid rgba(255, 218, 182, .55);
+      border-radius: 24px;
+      animation: fadeIn 2s ease both;
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 56px);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      body { animation: none; }
-    }
-    main {
-      width: min(100%, 1000px);
-      margin: 0 auto;
-      padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(24px, 5vw, 48px);
-    }
-    img { display: block; height: auto; }
-    .festival-art {
-      width: min(100%, 700px);
-      filter: drop-shadow(0 8px 16px rgba(32, 40, 63, .18));
-    }
-    .stay-image {
-      width: 100%;
-      border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(32, 40, 63, .22);
+      body, .message {
+        animation: none;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main>
-    <img class="festival-art" src="front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
-    <img class="stay-image" src="airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
+  <main class="message">
+    <h1>Pack your bags!<br>You're going to...</h1>
   </main>
+
+  <script>
+    setTimeout(() => {
+      window.location.replace("/sandinmyboots/");
+    }, 10000);
+  </script>
 </body>
 </html>
