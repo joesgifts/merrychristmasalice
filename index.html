@@ -168,6 +168,21 @@ What am I?</p>
       if (secondsPlayed >= 40) form.hidden = false;
     });
 
+    const retryMessages = [
+      "Not quite. Take another guess.",
+      "Nope! Try again.",
+      "Don't give up! You know the answer."
+    ];
+    let lastMessage = "";
+
+    function showRetryMessage() {
+      const options = retryMessages.filter(message => message !== lastMessage);
+      const message = options[Math.floor(Math.random() * options.length)];
+      lastMessage = message;
+      error.textContent = message;
+      error.hidden = false;
+    }
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const answer = document.getElementById("answer").value
@@ -175,7 +190,7 @@ What am I?</p>
       if (answer === "sand in my boots") {
         window.location.href = "/packyourbags/";
       } else {
-        error.hidden = false;
+        showRetryMessage();
       }
     });
   </script>
