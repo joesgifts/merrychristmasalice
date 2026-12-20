@@ -87,13 +87,12 @@
 
   <audio id="audio" src="christmas.mp3" preload="none"></audio>
 
-  <a id="giftLink"
-     href="https://www.sandinmybootsfest.com/"
-     target="_blank"
-     rel="noopener noreferrer"
-     hidden>
-    Open Your Gift 🎁
-  </a>
+  <form id="giftLink" hidden>
+  <h2>What did he bring back?</h2>
+  <input id="answer" type="text" placeholder="Your answer" required>
+  <button type="submit">Continue</button>
+  <p id="error" hidden>That's not quite right. Try again!</p>
+</form>
 
   <script>
     const audio = document.getElementById("audio");
@@ -162,6 +161,28 @@
       }
     });
   </script>
+
+  <script>
+  const validAnswers = [
+    "sand in his boots",
+    "sand in my boots"
+  ];
+
+  document.getElementById("giftLink").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const answer = document.getElementById("answer").value
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+
+    if (validAnswers.includes(answer)) {
+      window.location.href = "/packyourbags/";
+    } else {
+      document.getElementById("error").hidden = false;
+    }
+  });
+</script>
 
 </body>
 </html>
