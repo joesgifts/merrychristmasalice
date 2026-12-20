@@ -18,8 +18,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #fff;
+      background: white;
       font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
     }
 
     #playButton {
@@ -33,11 +35,6 @@
       display: grid;
       place-items: center;
       box-shadow: 0 6px 20px #0003;
-      transition: transform 0.2s;
-    }
-
-    #playButton:hover {
-      transform: scale(1.05);
     }
 
     #playButton svg {
@@ -46,20 +43,39 @@
       fill: white;
     }
 
-    #giftLink {
+    #securityCheck {
       margin-top: 35px;
-      padding: 16px 32px;
-      background: #b91c1c;
-      color: white;
-      border-radius: 30px;
-      text-decoration: none;
-      font-size: 22px;
-      font-weight: bold;
       animation: reveal 1s ease;
     }
 
-    #giftLink:hover {
-      background: #991b1b;
+    h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    #answer {
+      padding: 14px;
+      font-size: 18px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    #continueButton {
+      display: block;
+      margin: 16px auto 0;
+      padding: 14px 30px;
+      background: #176b3a;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #error {
+      color: #b91c1c;
     }
 
     [hidden] {
@@ -87,28 +103,43 @@
 
   <audio id="audio" src="christmas.mp3" preload="none"></audio>
 
-  <form id="giftLink" hidden>
-  <h2>What did he bring back?</h2>
-  <input id="answer" type="text" placeholder="Your answer" required>
-  <button type="submit">Continue</button>
-  <p id="error" hidden>That's not quite right. Try again!</p>
-</form>
+  <form id="securityCheck" hidden>
+    <h2>What did he bring back?</h2>
+
+    <input
+      id="answer"
+      type="text"
+      placeholder="Enter your answer"
+      autocomplete="off"
+      required
+    >
+
+    <button id="continueButton" type="submit">
+      Continue
+    </button>
+
+    <p id="error" role="alert" hidden>
+      That's not quite right. Try again!
+    </p>
+  </form>
 
   <script>
     const audio = document.getElementById("audio");
-    const button = document.getElementById("playButton");
+    const playButton = document.getElementById("playButton");
     const playIcon = document.getElementById("playIcon");
     const pauseIcon = document.getElementById("pauseIcon");
-    const giftLink = document.getElementById("giftLink");
+    const securityCheck = document.getElementById("securityCheck");
+    const error = document.getElementById("error");
 
     let secondsPlayed = 0;
     let lastTime = 0;
 
-    button.addEventListener("click", async () => {
+    // Play and pause audio
+    playButton.addEventListener("click", async () => {
       if (audio.paused) {
         try {
           await audio.play();
-        } catch (error) {
+        } catch {
           alert("Unable to play audio. Please try again.");
         }
       } else {
@@ -116,28 +147,23 @@
       }
     });
 
-    function updateButton(playing) {
-      playIcon.hidden = playing;
-      pauseIcon.hidden = !playing;
-      button.setAttribute(
-        "aria-label",
-        playing ? "Pause audio" : "Play audio"
-      );
-    }
-
     audio.addEventListener("playing", () => {
       lastTime = audio.currentTime;
-      updateButton(true);
+      playIcon.hidden = true;
+      pauseIcon.hidden = false;
+      playButton.setAttribute("aria-label", "Pause audio");
     });
 
-    audio.addEventListener("pause", () => {
-      updateButton(false);
-    });
+    function showPlayButton() {
+      playIcon.hidden = false;
+      pauseIcon.hidden = true;
+      playButton.setAttribute("aria-label", "Play audio");
+    }
 
-    audio.addEventListener("ended", () => {
-      updateButton(false);
-    });
+    audio.addEventListener("pause", showPlayButton);
+    audio.addEventListener("ended", showPlayButton);
 
+    // Prevent seeking from counting as listening time
     audio.addEventListener("seeking", () => {
       lastTime = audio.currentTime;
     });
@@ -146,6 +172,7 @@
       lastTime = audio.currentTime;
     });
 
+    // Reveal the question after 60 seconds of playback
     audio.addEventListener("timeupdate", () => {
       const currentTime = audio.currentTime;
       const elapsed = currentTime - lastTime;
@@ -157,32 +184,32 @@
       lastTime = currentTime;
 
       if (secondsPlayed >= 60) {
-        giftLink.hidden = false;
+        securityCheck.hidden = false;
+      }
+    });
+
+    // Accepted answers
+    const validAnswers = [
+      "sand in his boots",
+      "sand in my boots"
+    ];
+
+    securityCheck.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const answer = document.getElementById("answer").value
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/[.!?]+$/, "");
+
+      if (validAnswers.includes(answer)) {
+        window.location.href = "/packyourbags/";
+      } else {
+        error.hidden = false;
       }
     });
   </script>
-
-  <script>
-  const validAnswers = [
-    "sand in his boots",
-    "sand in my boots"
-  ];
-
-  document.getElementById("giftLink").addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const answer = document.getElementById("answer").value
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, " ");
-
-    if (validAnswers.includes(answer)) {
-      window.location.href = "/packyourbags/";
-    } else {
-      document.getElementById("error").hidden = false;
-    }
-  });
-</script>
 
 </body>
 </html>
