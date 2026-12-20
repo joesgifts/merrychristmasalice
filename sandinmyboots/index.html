@@ -6,15 +6,23 @@
   <title>Sand in My Boots 2027</title>
   <style>
     * { box-sizing: border-box; }
-    html { background: #cbe2f5; }
+    html { background: #24334b; }
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      background: linear-gradient(180deg, #cbe2f5 0%, #9fc8de 38%, #f4898f 100%);
+      background: linear-gradient(180deg, #24334b 0%, #303e55 38%, #614d64 70%, #a66173 100%);
       background-attachment: fixed;
       color: #20283f;
       font-family: Georgia, "Times New Roman", serif;
+      animation: pageFadeIn 5s ease both;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
     }
     main {
       width: min(100%, 1000px);
@@ -27,7 +35,7 @@
     }
     img { display: block; height: auto; }
     .festival-art {
-      width: min(100%, 520px);
+      width: min(100%, 700px);
       filter: drop-shadow(0 8px 16px rgba(32, 40, 63, .18));
     }
     .stay-image {
