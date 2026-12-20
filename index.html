@@ -27,7 +27,7 @@
       border-radius: 24px;
       background: rgba(61, 30, 37, .86);
       box-shadow: 0 12px 36px rgba(51, 24, 26, .3);
-      animation: panelFadeIn 3s ease both;
+      animation: panelFadeIn 7s ease both;
     }
     @keyframes panelFadeIn {
       from { opacity: 0; }
@@ -55,7 +55,17 @@
       box-shadow: 0 6px 22px rgba(20, 8, 10, .35);
     }
     #playButton svg { width: 48px; height: 48px; fill: currentColor; }
-    #securityCheck { margin-top: 24px; }
+    #securityCheck {
+      margin-top: 24px;
+      animation: answerFadeIn 5s ease both;
+    }
+    @keyframes answerFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #securityCheck { animation: none; }
+    }
     #answer {
       padding: 14px;
       font: inherit;
