@@ -3,68 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pack Your Bags!</title>
-
-  <style>
-    html {
-      background: #553334;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      background: #553334 url("../bg1.webp") center / cover no-repeat fixed;
-      font-family: Georgia, "Times New Roman", serif;
-      text-align: center;
-      color: #fff3df;
-      animation: fadeOut 3s ease 7s forwards;
-    }
-
-    .message {
-      padding: 40px;
-      margin: 20px;
-      background: rgba(61, 30, 37, .86);
-      border: 1px solid rgba(255, 218, 182, .55);
-      border-radius: 24px;
-      animation: fadeIn 2s ease both;
-    }
-
-    h1 {
-      font-size: clamp(30px, 6vw, 56px);
-      margin: 0;
-      line-height: 1.3;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes fadeOut {
-      from { opacity: 1; }
-      to { opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      body, .message {
-        animation: none;
-      }
-    }
-  </style>
+  <title>Merry Christmas Alice</title>
+  <link rel="stylesheet" href="/experience.css">
+  <script src="/experience.js" defer></script>
 </head>
+<body data-view="home">
+  <!-- This audio element stays mounted as the screens change. -->
+  <audio id="audio" src="/christmas.mp3" preload="none" loop></audio>
 
-<body>
-  <main class="message">
-    <h1>Pack your bags!<br>You're going to...</h1>
-  </main>
+  <section id="homeView" class="view home-view">
+    <main class="christmas-panel">
+      <p class="riddle">Some souvenirs are bought, others are found,
+Mine comes from where the waves meet the ground.
+No room in a suitcase, no need for a shelf,
+It seems to find a home all by itself.
+Perhaps one day, beneath a southern sky,
+You'll bring me home and understand why.
+What am I?</p>
+      <button id="playButton" type="button" aria-label="Play audio">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 4h4v16H6z M14 4h4v16h-4z"/></svg>
+      </button>
+      <form id="securityCheck" hidden>
+        <label for="answer">Your answer</label><br>
+        <input id="answer" type="text" placeholder="Enter your answer" autocomplete="off" required>
+        <button id="continueButton" type="submit">Continue</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </main>
+  </section>
 
-  <script>
-    setTimeout(() => {
-      window.location.replace("/sandinmyboots/");
-    }, 10000);
-  </script>
+  <section id="packView" class="view pack-view" hidden>
+    <main class="pack-message">
+      <h1>Pack your bags!<br>You're going to...</h1>
+    </main>
+  </section>
+
+  <section id="festivalView" class="view festival-view" hidden>
+    <main class="festival-content">
+      <img class="festival-art" src="/sandinmyboots/front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
+      <img class="stay-image" src="/sandinmyboots/airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
+      <h1 class="christmas-message">Merry Christmas, Alice!!</h1>
+    </main>
+  </section>
+
+  <button id="soundToggle" type="button" hidden>Play music</button>
 </body>
 </html>

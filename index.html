@@ -4,195 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Merry Christmas Alice</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #553334 url("bg1.webp") center / cover no-repeat fixed;
-      font-family: Georgia, "Times New Roman", serif;
-      color: #fff3df;
-      text-align: center;
-    }
-    main {
-      width: 100%;
-      max-width: 700px;
-      padding: clamp(22px, 5vw, 44px);
-      border: 1px solid rgba(255, 218, 182, .55);
-      border-radius: 24px;
-      background: rgba(61, 30, 37, .86);
-      box-shadow: 0 12px 36px rgba(51, 24, 26, .3);
-      animation: panelFadeIn 7s ease both;
-    }
-    @keyframes panelFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      main { animation: none; }
-    }
-    .riddle {
-      white-space: pre-line;
-      font-size: clamp(18px, 3.8vw, 24px);
-      line-height: 1.55;
-      margin: 0 0 26px;
-    }
-    #playButton {
-      width: 120px;
-      height: 120px;
-      border: 2px solid #ffe0b5;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f6d4a6, #d5917f);
-      color: #542b31;
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
-      box-shadow: 0 6px 22px rgba(20, 8, 10, .35);
-    }
-    #playButton svg { width: 48px; height: 48px; fill: currentColor; }
-    #securityCheck {
-      margin-top: 24px;
-      animation: answerFadeIn 5s ease both;
-    }
-    @keyframes answerFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #securityCheck { animation: none; }
-    }
-    #answer {
-      padding: 14px;
-      font: inherit;
-      font-size: 18px;
-      color: #44272d;
-      background: #fff3df;
-      border: 2px solid #e6b394;
-      border-radius: 10px;
-      width: 100%;
-      max-width: 300px;
-    }
-    #continueButton {
-      display: block;
-      margin: 14px auto 0;
-      padding: 12px 28px;
-      border: 1px solid #ffe0b5;
-      border-radius: 24px;
-      background: #efc29e;
-      color: #44272d;
-      font: inherit;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    #error { color: #ffd3c5; }
-    [hidden] { display: none !important; }
-  </style>
+  <link rel="stylesheet" href="/experience.css">
+  <script src="/experience.js" defer></script>
 </head>
-<body>
-  <main>
-    <p class="riddle">Some souvenirs are bought, others are found,
+<body data-view="home">
+  <!-- This audio element stays mounted as the screens change. -->
+  <audio id="audio" src="/christmas.mp3" preload="none" loop></audio>
+
+  <section id="homeView" class="view home-view">
+    <main class="christmas-panel">
+      <p class="riddle">Some souvenirs are bought, others are found,
 Mine comes from where the waves meet the ground.
 No room in a suitcase, no need for a shelf,
 It seems to find a home all by itself.
 Perhaps one day, beneath a southern sky,
 You'll bring me home and understand why.
 What am I?</p>
+      <button id="playButton" type="button" aria-label="Play audio">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 4h4v16H6z M14 4h4v16h-4z"/></svg>
+      </button>
+      <form id="securityCheck" hidden>
+        <label for="answer">Your answer</label><br>
+        <input id="answer" type="text" placeholder="Enter your answer" autocomplete="off" required>
+        <button id="continueButton" type="submit">Continue</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </main>
+  </section>
 
-    <button id="playButton" type="button" aria-label="Play audio">
-      <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7 3v18l15-9z"/>
-      </svg>
-      <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
-        <path d="M6 4h4v16H6z M14 4h4v16h-4z"/>
-      </svg>
-    </button>
+  <section id="packView" class="view pack-view" hidden>
+    <main class="pack-message">
+      <h1>Pack your bags!<br>You're going to...</h1>
+    </main>
+  </section>
 
-    <audio id="audio" src="christmas.mp3" preload="none"></audio>
+  <section id="festivalView" class="view festival-view" hidden>
+    <main class="festival-content">
+      <img class="festival-art" src="/sandinmyboots/front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
+      <img class="stay-image" src="/sandinmyboots/airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
+      <h1 class="christmas-message">Merry Christmas, Alice!!</h1>
+    </main>
+  </section>
 
-    <form id="securityCheck" hidden>
-      <label for="answer">Your answer</label><br>
-      <input id="answer" type="text" placeholder="Enter your answer" required>
-      <button id="continueButton" type="submit">Continue</button>
-      <p id="error" role="alert" hidden>That's not quite right. Try again!</p>
-    </form>
-  </main>
-  <script>
-    const audio = document.getElementById("audio");
-    const button = document.getElementById("playButton");
-    const playIcon = document.getElementById("playIcon");
-    const pauseIcon = document.getElementById("pauseIcon");
-    const form = document.getElementById("securityCheck");
-    const error = document.getElementById("error");
-    let secondsPlayed = 0;
-    let lastTime = null;
-
-    button.addEventListener("click", async () => {
-      if (audio.paused) {
-        try { await audio.play(); }
-        catch { alert("Unable to play audio. Please try again."); }
-      } else {
-        audio.pause();
-      }
-    });
-
-    function updateButton(playing) {
-      playIcon.hidden = playing;
-      pauseIcon.hidden = !playing;
-      button.setAttribute("aria-label", playing ? "Pause audio" : "Play audio");
-    }
-    audio.addEventListener("playing", () => {
-      lastTime = audio.currentTime;
-      updateButton(true);
-    });
-    function stopCounting() {
-      lastTime = null;
-      updateButton(false);
-    }
-    audio.addEventListener("pause", stopCounting);
-    audio.addEventListener("ended", stopCounting);
-    audio.addEventListener("seeking", () => { lastTime = null; });
-    audio.addEventListener("seeked", () => {
-      lastTime = audio.paused ? null : audio.currentTime;
-    });
-    audio.addEventListener("timeupdate", () => {
-      const now = audio.currentTime;
-      if (!audio.paused && !audio.seeking && lastTime !== null) {
-        secondsPlayed += Math.max(0, now - lastTime);
-      }
-      lastTime = audio.paused || audio.seeking ? null : now;
-      if (secondsPlayed >= 40) form.hidden = false;
-    });
-
-    const retryMessages = [
-      "Not quite. Take another guess.",
-      "Nope! Try again.",
-      "Don't give up! You know the answer."
-    ];
-    let lastMessage = "";
-
-    function showRetryMessage() {
-      const options = retryMessages.filter(message => message !== lastMessage);
-      const message = options[Math.floor(Math.random() * options.length)];
-      lastMessage = message;
-      error.textContent = message;
-      error.hidden = false;
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const answer = document.getElementById("answer").value
-        .trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
-      if (answer === "sand in my boots") {
-        window.location.href = "/packyourbags/";
-      } else {
-        showRetryMessage();
-      }
-    });
-  </script>
+  <button id="soundToggle" type="button" hidden>Play music</button>
 </body>
 </html>

@@ -1,0 +1,125 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #553334; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fff3df;
+  text-align: center;
+  background: #553334 url("/bg1.webp") center / cover no-repeat fixed;
+}
+.home-view, .pack-view, .festival-view {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.home-view, .pack-view {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.christmas-panel {
+  width: 100%;
+  max-width: 700px;
+  padding: clamp(22px, 5vw, 44px);
+  border: 1px solid rgba(255, 218, 182, .55);
+  border-radius: 24px;
+  background: rgba(61, 30, 37, .86);
+  box-shadow: 0 12px 36px rgba(51, 24, 26, .3);
+  animation: panelFadeIn 7s ease both;
+}
+@keyframes panelFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.riddle {
+  white-space: pre-line;
+  font-size: clamp(18px, 3.8vw, 24px);
+  line-height: 1.55;
+  margin: 0 0 26px;
+}
+#playButton {
+  width: 120px;
+  height: 120px;
+  border: 2px solid #ffe0b5;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f6d4a6, #d5917f);
+  color: #542b31;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  box-shadow: 0 6px 22px rgba(20, 8, 10, .35);
+}
+#playButton svg { width: 48px; height: 48px; fill: currentColor; }
+#securityCheck { margin-top: 24px; animation: panelFadeIn 5s ease both; }
+#answer {
+  padding: 14px;
+  font: inherit;
+  font-size: 18px;
+  color: #44272d;
+  background: #fff3df;
+  border: 2px solid #e6b394;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 300px;
+}
+#continueButton, #soundToggle {
+  padding: 12px 28px;
+  border: 1px solid #ffe0b5;
+  border-radius: 24px;
+  background: #efc29e;
+  color: #44272d;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+#continueButton { display: block; margin: 14px auto 0; }
+#error { color: #ffd3c5; }
+.pack-view { animation: packFadeOut 3s ease 7s forwards; }
+.pack-message {
+  padding: 40px;
+  margin: 20px;
+  background: rgba(61, 30, 37, .86);
+  border: 1px solid rgba(255, 218, 182, .55);
+  border-radius: 24px;
+  animation: panelFadeIn 2s ease both;
+}
+.pack-message h1 { font-size: clamp(30px, 6vw, 56px); margin: 0; line-height: 1.3; }
+@keyframes packFadeOut { from { opacity: 1; } to { opacity: 0; } }
+.festival-view {
+  background: linear-gradient(180deg, #24334b 0%, #303e55 38%, #614d64 70%, #a66173 100%) fixed;
+  animation: panelFadeIn 5s ease both;
+}
+.festival-content {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 5vw, 48px);
+}
+.festival-content img { display: block; height: auto; }
+.festival-art { width: min(100%, 700px); }
+.stay-image { width: 100%; border-radius: 16px; box-shadow: 0 10px 28px rgba(32, 40, 63, .22); }
+.christmas-message {
+  margin: 0;
+  padding: 8px 0 20px;
+  color: #fff0ce;
+  font-size: clamp(32px, 6vw, 64px);
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(32, 40, 63, .55);
+}
+#soundToggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 9px 16px;
+  font-size: 15px;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-panel, #securityCheck, .pack-view, .pack-message, .festival-view { animation: none; }
+}
+/* The pack screen fades to the solid page color. */
+body[data-view="pack"] { background: #553334; }
+.pack-view { background: #553334 url("/bg1.webp") center / cover no-repeat fixed; }
+body[data-view="festival"] { background: #24334b; }

@@ -3,61 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sand in My Boots 2027</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { background: #24334b; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: linear-gradient(180deg, #24334b 0%, #303e55 38%, #614d64 70%, #a66173 100%);
-      background-attachment: fixed;
-      color: #20283f;
-      font-family: Georgia, "Times New Roman", serif;
-      animation: pageFadeIn 5s ease both;
-    }
-    @keyframes pageFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body { animation: none; }
-    }
-    main {
-      width: min(100%, 1000px);
-      margin: 0 auto;
-      padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(24px, 5vw, 48px);
-    }
-    img { display: block; height: auto; }
-    .festival-art {
-      width: min(100%, 700px);
-    }
-    .christmas-message {
-      margin: 0;
-      padding: 8px 0 20px;
-      color: #fff0ce;
-      text-align: center;
-      font-size: clamp(32px, 6vw, 64px);
-      line-height: 1.2;
-      text-shadow: 0 2px 8px rgba(32, 40, 63, .55);
-    }
-    .stay-image {
-      width: 100%;
-      border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(32, 40, 63, .22);
-    }
-  </style>
+  <title>Merry Christmas Alice</title>
+  <link rel="stylesheet" href="/experience.css">
+  <script src="/experience.js" defer></script>
 </head>
-<body>
-  <main>
-    <img class="festival-art" src="front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
-    <img class="stay-image" src="airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
-    <h1 class="christmas-message">Merry Christmas, Alice!!</h1>
-  </main>
+<body data-view="home">
+  <!-- This audio element stays mounted as the screens change. -->
+  <audio id="audio" src="/christmas.mp3" preload="none" loop></audio>
+
+  <section id="homeView" class="view home-view">
+    <main class="christmas-panel">
+      <p class="riddle">Some souvenirs are bought, others are found,
+Mine comes from where the waves meet the ground.
+No room in a suitcase, no need for a shelf,
+It seems to find a home all by itself.
+Perhaps one day, beneath a southern sky,
+You'll bring me home and understand why.
+What am I?</p>
+      <button id="playButton" type="button" aria-label="Play audio">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 4h4v16H6z M14 4h4v16h-4z"/></svg>
+      </button>
+      <form id="securityCheck" hidden>
+        <label for="answer">Your answer</label><br>
+        <input id="answer" type="text" placeholder="Enter your answer" autocomplete="off" required>
+        <button id="continueButton" type="submit">Continue</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </main>
+  </section>
+
+  <section id="packView" class="view pack-view" hidden>
+    <main class="pack-message">
+      <h1>Pack your bags!<br>You're going to...</h1>
+    </main>
+  </section>
+
+  <section id="festivalView" class="view festival-view" hidden>
+    <main class="festival-content">
+      <img class="festival-art" src="/sandinmyboots/front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
+      <img class="stay-image" src="/sandinmyboots/airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
+      <h1 class="christmas-message">Merry Christmas, Alice!!</h1>
+    </main>
+  </section>
+
+  <button id="soundToggle" type="button" hidden>Play music</button>
 </body>
 </html>
