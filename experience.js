@@ -20,6 +20,7 @@ let lastTime = null;
 let lastMessage = "";
 let sandHintShown = false;
 let incorrectAfterSand = 0;
+let homeTransitionStarted = false;
 const retryMessages = [
   "Not quite. Take another guess.",
   "Nope! Try again.",
@@ -103,8 +104,13 @@ form.addEventListener("submit", event => {
   const answer = document.getElementById("answer").value
     .trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
   if (answer === "sand in my boots") {
+    if (homeTransitionStarted) return;
+    homeTransitionStarted = true;
     error.hidden = true;
-    navigate("wellDone");
+    document.getElementById("answer").disabled = true;
+    document.getElementById("continueButton").disabled = true;
+    views.home.classList.add("leaving");
+    redirectTimer = setTimeout(() => navigate("wellDone"), 3000);
   } else if (/\bsand\b/.test(answer) && /\bboots\b/.test(answer)) {
     sandHintShown = true;
     incorrectAfterSand = 0;

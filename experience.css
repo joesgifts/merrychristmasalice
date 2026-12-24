@@ -19,6 +19,13 @@ body {
   place-items: center;
   padding: 24px;
 }
+.home-view.leaving {
+  animation: homeFadeOut 3s ease forwards;
+}
+@keyframes homeFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 .christmas-panel {
   width: 100%;
   max-width: 700px;
