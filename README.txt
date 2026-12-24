@@ -15,6 +15,8 @@ Files included:
   sandinmyboots/front.png
   sandinmyboots/airbnb.webp
 
-The audio remains in the same document as the screens change. It loops if it ends. The answer box appears after 40 seconds of playback. The pack screen lasts 10 seconds, fading out during the last 3 seconds. The festival screen fades in over 5 seconds.
+The audio remains in the same document as the screens change. It loops if it ends. The answer box appears after 40 seconds of playback. After a correct answer, the well-done message fades in for 5 seconds, stays visible for 3 seconds and fades out for 5 seconds. The pack screen then lasts 10 seconds and fades out during its last 3 seconds. The festival screen fades in over 5 seconds.
+If the answer is exactly “sand”, the page says “Yes, but where?”. Two later incorrect answers trigger “You're close. Listen to the song...”. Other incorrect attempts use the three existing randomized messages.
+The festival artwork links to the festival website. The Airbnb screenshot links to the Airbnb listing.
 
 Direct links and browser back/forward are supported. A visitor opening a later page directly must press Play music because browsers may block autoplay. Refreshing or leaving the site restarts the document and stops playback until the visitor plays again.

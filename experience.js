@@ -8,15 +8,18 @@ const error = document.getElementById("error");
 const soundToggle = document.getElementById("soundToggle");
 const views = {
   home: document.getElementById("homeView"),
+  wellDone: document.getElementById("wellDoneView"),
   pack: document.getElementById("packView"),
   festival: document.getElementById("festivalView")
 };
-const paths = { home: "/", pack: "/packyourbags/", festival: "/sandinmyboots/" };
+const paths = { home: "/", wellDone: "/packyourbags/", pack: "/packyourbags/", festival: "/sandinmyboots/" };
 let currentView = "home";
 let redirectTimer = null;
 let secondsPlayed = 0;
 let lastTime = null;
 let lastMessage = "";
+let sandHintShown = false;
+let incorrectAfterSand = 0;
 const retryMessages = [
   "Not quite. Take another guess.",
   "Nope! Try again.",
@@ -37,8 +40,15 @@ function showView(view) {
   document.body.dataset.view = view;
   soundToggle.hidden = view === "home";
   window.scrollTo(0, 0);
+  if (view === "wellDone") {
+    // 5-second fade in, 3 seconds visible, then 5-second fade out.
+    views.wellDone.style.animation = "none";
+    void views.wellDone.offsetWidth;
+    views.wellDone.style.animation = "";
+    redirectTimer = setTimeout(() => showView("pack"), 13000);
+  }
   if (view === "pack") {
-    // Restart the suspense animation when returning to this screen.
+    // Restart the suspense animation when this screen appears.
     views.pack.style.animation = "none";
     void views.pack.offsetWidth;
     views.pack.style.animation = "";
@@ -94,7 +104,22 @@ form.addEventListener("submit", event => {
     .trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
   if (answer === "sand in my boots") {
     error.hidden = true;
-    navigate("pack");
+    navigate("wellDone");
+  } else if (answer === "sand") {
+    sandHintShown = true;
+    incorrectAfterSand = 0;
+    error.textContent = "Yes, but where?";
+    error.hidden = false;
+  } else if (sandHintShown) {
+    incorrectAfterSand += 1;
+    if (incorrectAfterSand >= 2) {
+      error.textContent = "You're close. Listen to the song...";
+    } else {
+      const options = retryMessages.filter(message => message !== lastMessage);
+      lastMessage = options[Math.floor(Math.random() * options.length)];
+      error.textContent = lastMessage;
+    }
+    error.hidden = false;
   } else {
     const options = retryMessages.filter(message => message !== lastMessage);
     lastMessage = options[Math.floor(Math.random() * options.length)];

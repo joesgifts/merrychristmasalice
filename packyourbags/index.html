@@ -14,12 +14,13 @@
   <section id="homeView" class="view home-view">
     <main class="christmas-panel">
       <p class="riddle">Some souvenirs are bought, others are found,
-Mine comes from where the waves meet the ground.
-No room in a suitcase, no need for a shelf,
-It seems to find a home all by itself.
-Perhaps one day, beneath a southern sky,
-You'll bring me home and understand why.
-What am I?</p>
+This one lies where the waves meet the ground.
+The passing of time it often helps measure,
+It may soon be found in some new Western leather.
+Collected beneath a star-studded southern sky,
+A reminder of good times money alone cannot buy.
+
+What is it?</p>
       <button id="playButton" type="button" aria-label="Play audio">
         <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg>
         <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 4h4v16H6z M14 4h4v16h-4z"/></svg>
@@ -33,6 +34,12 @@ What am I?</p>
     </main>
   </section>
 
+  <section id="wellDoneView" class="view well-done-view" hidden>
+    <main class="well-done-message">
+      <h1>Well done. You have answered correctly...</h1>
+    </main>
+  </section>
+
   <section id="packView" class="view pack-view" hidden>
     <main class="pack-message">
       <h1>Pack your bags!<br>You're going to...</h1>
@@ -41,8 +48,12 @@ What am I?</p>
 
   <section id="festivalView" class="view festival-view" hidden>
     <main class="festival-content">
-      <img class="festival-art" src="/sandinmyboots/front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
-      <img class="stay-image" src="/sandinmyboots/airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
+      <a class="image-link" href="https://sandinmybootsfest.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Sand in My Boots festival website">
+        <img class="festival-art" src="/sandinmyboots/front.png" alt="Sand in My Boots, Gulf Shores Alabama 2027">
+      </a>
+      <a class="image-link" href="https://www.airbnb.com/rooms/51782366?source_impression_id=p3_1798079914_P3WYhlr4DbhMkoE2" target="_blank" rel="noopener noreferrer" aria-label="View the Airbnb listing">
+        <img class="stay-image" src="/sandinmyboots/airbnb.webp" alt="Airbnb stay in Gulf Shores with a map of the location">
+      </a>
       <h1 class="christmas-message">Merry Christmas, Alice!!</h1>
     </main>
   </section>
