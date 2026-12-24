@@ -105,6 +105,11 @@ form.addEventListener("submit", event => {
   if (answer === "sand in my boots") {
     error.hidden = true;
     navigate("wellDone");
+  } else if (/\bsand\b/.test(answer) && /\bboots\b/.test(answer)) {
+    sandHintShown = true;
+    incorrectAfterSand = 0;
+    error.textContent = "Sand in whose boots?";
+    error.hidden = false;
   } else if (answer === "sand") {
     sandHintShown = true;
     incorrectAfterSand = 0;
